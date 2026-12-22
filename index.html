@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CCDT Metabase dashboards: what changed (22 Dec 2026)</title>
+<style>
+  :root {
+    --ink: #1c2430; --ink-2: #4a5566; --ink-3: #6b7686; --line: #e3e7ec; --bg: #ffffff; --bg-2: #f6f8fa;
+    --accent: #1f6f5c; --accent-bg: #e8f3ef; --before: #8a5a14; --before-bg: #fbf3e6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e6eaef; --ink-2: #b4bdc9; --ink-3: #8f9aa8; --line: #2c3440; --bg: #12161c; --bg-2: #1a2028;
+            --accent: #6fcfb2; --accent-bg: #17302a; --before: #e2b46a; --before-bg: #2e2416; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 48px 24px 80px; }
+  header p.kicker { margin: 0 0 6px; color: var(--accent); font-weight: 600; letter-spacing: .02em; font-size: 14px; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 12px; }
+  h2 { font-size: 23px; margin: 56px 0 14px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 18px; margin: 28px 0 8px; }
+  p.lede { font-size: 18px; color: var(--ink-2); margin: 0 0 8px; max-width: 760px; }
+  .meta { color: var(--ink-3); font-size: 14px; }
+  nav { margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  nav a { font-size: 14px; color: var(--ink-2); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
+  nav a:hover { border-color: var(--accent); color: var(--accent); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 32px 0 0; }
+  .stat { background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .stat b { display: block; font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--ink-2); font-size: 14px; }
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+  .ba > div { border-radius: 10px; padding: 14px 16px; border: 1px solid var(--line); }
+  .ba .b { background: var(--before-bg); }
+  .ba .a { background: var(--accent-bg); }
+  .ba h4 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+  .ba .b h4 { color: var(--before); } .ba .a h4 { color: var(--accent); }
+  .ba ul { margin: 0; padding-left: 18px; } .ba li { margin: 4px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 12px 0; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 13px; color: var(--ink-3); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sum { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; background: var(--bg-2); border: 1px solid var(--line);
+         border-radius: 8px; padding: 10px 12px; margin: 8px 0; overflow-x: auto; white-space: nowrap; }
+  .tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--accent-bg); color: var(--accent); font-weight: 600; }
+  .tag.wait { background: var(--before-bg); color: var(--before); }
+  .dash { border: 1px solid var(--line); border-radius: 12px; padding: 4px 20px 16px; margin: 18px 0; }
+  .dash h3 { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+  .dash h3 small { font-weight: 400; color: var(--ink-3); font-size: 14px; }
+  ol.principles { padding-left: 20px; } ol.principles li { margin: 10px 0; }
+  footer { margin-top: 64px; color: var(--ink-3); font-size: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
+  a { color: var(--accent); }
+  @media (max-width: 640px) { .ba { grid-template-columns: 1fr; } h1 { font-size: 27px; } .wrap { padding-top: 32px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">CCDT · Avni Metabase dashboards</p>
+  <h1>What changed in the CCDT dashboards, and why it is better</h1>
+  <p class="lede">The change round of 22 December 2026 worked through the client's tracker sheet. The six programme dashboards now tell one story each: every section opens with a total, and the boxes below it add up to that total, whatever filters are picked.</p>
+  <p class="meta">Change round: 22 Dec 2026 · Dashboards: Executive, MCH, NCD, Referral, Awareness, Suraksha Wellness Centre · All numbers on this page are programme-wide totals on that day; they move as new forms are entered.</p>
+  <nav>
+    <a href="#glance">At a glance</a><a href="#better">Why it is better</a><a href="#dashboards">Dashboard by dashboard</a>
+    <a href="#fixes">Wrong numbers fixed</a><a href="#checks">How it was checked</a><a href="#pending">Still pending</a>
+  </nav>
+</header>
+
+<section id="glance">
+  <div class="stats">
+    <div class="stat"><b>6</b><span>dashboards reworked</span></div>
+    <div class="stat"><b>121 → 218</b><span>charts and numbers (cards)</span></div>
+    <div class="stat"><b>0</b><span>totals that don't add up (before: NCD, MCH, Referral didn't)</span></div>
+    <div class="stat"><b>41 s → 3–10 s</b><span>to open a page, after splitting the big ones into tabs</span></div>
+    <div class="stat"><b>+ Year, Month</b><span>filters on every dashboard</span></div>
+  </div>
+
+  <h3>Before and after, in numbers</h3>
+  <table>
+    <thead><tr><th>Dashboard</th><th>Cards before → after</th><th>Tabs</th><th>Filters before → after</th></tr></thead>
+    <tbody>
+      <tr><td>Executive</td><td class="n">28 → 55</td><td>none → 6 (Coverage &amp; Suraksha, NCD, MCH, Referrals, Community, How it is calculated)</td><td class="n">5 → 7</td></tr>
+      <tr><td>NCD</td><td class="n">36 → 81</td><td>none → 5 (Cumulative, Both diseases, Diabetes only, Hypertension only, How it is calculated)</td><td class="n">5 → 8 (adds Disease Type)</td></tr>
+      <tr><td>MCH</td><td class="n">18 → 31</td><td>—</td><td class="n">5 → 7</td></tr>
+      <tr><td>Referral</td><td class="n">10 → 18</td><td>—</td><td class="n">3 → 5</td></tr>
+      <tr><td>Awareness</td><td class="n">25 → 25</td><td>—</td><td class="n">3 → 5</td></tr>
+      <tr><td>Suraksha Wellness Centre</td><td class="n">4 → 8</td><td>—</td><td class="n">6 → 8</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="better">
+  <h2>Why it is better</h2>
+  <ol class="principles">
+    <li><b>Every section tells a story that adds up.</b> A section starts with one total ("Adults screened", "Pregnant women registered", "People referred"). Under it sit numbered boxes ① ② ③… in which each person appears exactly once, and a line spells out the sum, e.g. <i>1 + 2 + 3 + 4 + 5 = Adults screened</i>. Before, the page showed separate counts side by side, and readers asked why they did not add up.</li>
+    <li><b>Overlapping counts are labelled as such.</b> Numbers where one person can appear more than once now sit under "Other counts (people can be in more than one)", so nobody tries to add them.</li>
+    <li><b>No more double counting.</b> A person with both diabetes and hypertension used to count twice in "diagnosed". Each person now counts once, and the NCD page has a separate "Both diseases" section, so Both + Diabetes only + Hypertension only = Cumulative for every number.</li>
+    <li><b>Deleted (voided) registrations are left out everywhere.</b> Some shared building blocks still counted them, so the same idea showed slightly different numbers on different pages (4,136 vs 4,126 screened). Now every page agrees.</li>
+    <li><b>Every number opens the right list.</b> Click a number and the list shows exactly those people, with the same filters, and its row count equals the number. One list had a hidden saved month that opened November whatever month was clicked; that is gone.</li>
+    <li><b>Lists carry the columns the tracker asked for:</b> Name of Staff, Diagnosis Status, high-risk pregnancy status, MCP card, referral category, type, facility and reason, number of TD doses, and "Hb improved since last ANC".</li>
+    <li><b>Filters work on more numbers.</b> Gender, Place of Registration, Name of Staff and Date were wired wherever the data has them, and Year and Month were added to all dashboards. Where a number is "status today" (it does not move with the date), its description says so.</li>
+    <li><b>Plain-English descriptions.</b> Each tile's (i) now says what it counts and what Date and Name of Staff mean for it, replacing technical builder notes. Each big dashboard has a "How it is calculated" tab.</li>
+    <li><b>Faster and easier to read.</b> The NCD page (53 cards on one screen, about 41 s) and the Executive page are now split into tabs that load in 3–10 s. Tiles are laid out three to a row, so no title is cut off.</li>
+  </ol>
+</section>
+
+<section id="dashboards">
+  <h2>Dashboard by dashboard</h2>
+
+  <div class="dash">
+    <h3>NCD dashboard <small>5 tabs · 81 cards</small></h3>
+    <div class="ba">
+      <div class="b"><h4>Before</h4><ul>
+        <li>One long page; diabetes-only and hypertension-only counts included people with both diseases.</li>
+        <li>Diagnosed counted people with both diseases twice.</li>
+        <li>Funnels counted deleted registrations, so they didn't match the tiles.</li>
+        <li>Month charts showed days ("October 1, 2026").</li>
+      </ul></div>
+      <div class="a"><h4>After</h4><ul>
+        <li>Tabs: Cumulative, Both diseases, Diabetes only, Hypertension only, How it is calculated.</li>
+        <li>Each tab: Adults screened, then five boxes: ① No risk found ② At risk, not diagnosed ③ Diagnosed, not enrolled ④ Diagnosed and enrolled ⑤ Enrolled, not diagnosed.</li>
+        <li>New: "Diagnosed, not yet enrolled" (people to follow up) and a Disease Type filter.</li>
+        <li>Care-step charts are labelled "separate counts, not a funnel". Month charts show months.</li>
+      </ul></div>
+    </div>
+    <div class="sum">Adults screened 4,126 = 3,012 + 405 + 372 + 328 + 9</div>
+    <div class="sum">Cumulative = Both diseases + Diabetes only + Hypertension only → 4,126 = 3,712 + 14 + 400</div>
+  </div>
+
+  <div class="dash">
+    <h3>Executive dashboard <small>6 tabs · 55 cards</small></h3>
+    <div class="ba">
+      <div class="b"><h4>Before</h4><ul>
+        <li>One long page; NCD, MCH and referral counts shown without a total to anchor them.</li>
+        <li>"Diagnosed" double counted; "Full immunisation" used a different rule from the MCH page (12.4% vs 24.5%).</li>
+        <li>Several tracker rows missing (at risk, reached facility).</li>
+      </ul></div>
+      <div class="a"><h4>After</h4><ul>
+        <li>Tabs by programme area. NCD, MCH (pregnancy and children) and Referral sections each have a total and boxes that sum to it.</li>
+        <li>Added "At risk" and "Reached facility"; immunisation uses the MCH rule, so both pages show the same %.</li>
+        <li>Enrolled-by-month and 4+ ANC-by-month are bar charts.</li>
+      </ul></div>
+    </div>
+    <div class="sum">Pregnant women registered 304 = 119 + 28 + 150 + 2 + 5 &nbsp;·&nbsp; Children registered 506 = 125 + 381 + 0 + 0 &nbsp;·&nbsp; People referred 600 = 426 + 2 + 163 + 9</div>
+  </div>
+
+  <div class="dash">
+    <h3>MCH dashboard <small>31 cards</small></h3>
+    <div class="ba">
+      <div class="b"><h4>Before</h4><ul>
+        <li>"MCH referrals" mixed in NCD and other referrals.</li>
+        <li>PNC counted mothers with only scheduled (never done) visits: 7 instead of 2.</li>
+        <li>TT list had one row per visit (156) while the tile counted women (154).</li>
+        <li>Long tile titles were cut off.</li>
+      </ul></div>
+      <div class="a"><h4>After</h4><ul>
+        <li>Pregnancy boxes: ① No ANC visit yet ② ANC, no TT ③ TT, not delivered ④ Delivered at home/other ⑤ Delivered at a facility. Child boxes: on track, behind, no record, exited.</li>
+        <li>New: % registered in the first trimester; "No TT recorded yet"; "Number of TD doses given".</li>
+        <li>MCH referrals count only ANC, delivery, PNC, newborn/child and immunisation referrals.</li>
+        <li>Every list has one row per woman or child, matching its tile.</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="dash">
+    <h3>Referral dashboard <small>18 cards</small></h3>
+    <div class="ba">
+      <div class="b"><h4>Before</h4><ul>
+        <li>"Treatment completed" in the funnel showed 126 while "Referrals closed" showed 9: two numbers for the same words.</li>
+        <li>No view by facility type and no completion rate.</li>
+      </ul></div>
+      <div class="a"><h4>After</h4><ul>
+        <li>People referred, then ① Not yet reached ② Reached, no service ③ Received, not closed ④ Closed.</li>
+        <li>New: referrals by facility type, and a completion-rate table per facility type that reconciles with the Closed tile.</li>
+        <li>Lists show staff, category, type, facility, reason, and month and year.</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="dash">
+    <h3>Suraksha Wellness Centre dashboard <small>8 cards</small></h3>
+    <div class="ba">
+      <div class="b"><h4>Before</h4><ul><li>Four separate counts; the first did not respond to all filters.</li></ul></div>
+      <div class="a"><h4>After</h4><ul>
+        <li>People referred to the Wellness Centre, then four boxes by the furthest step each person reached, adding up to the total.</li>
+        <li>All six filters, plus Year and Month, work on every number.</li>
+      </ul></div>
+    </div>
+    <div class="sum">People referred to the Wellness Centre 508 = 341 + 1 + 155 + 11</div>
+  </div>
+
+  <div class="dash">
+    <h3>Awareness dashboard <small>25 cards</small></h3>
+    <div class="ba">
+      <div class="b"><h4>Before</h4><ul><li>MCH awareness sessions undercounted (377): topics like new-born care, delivery, breastfeeding and immunisation were missed.</li></ul></div>
+      <div class="a"><h4>After</h4><ul>
+        <li>All topic words included: 742 sessions. Titles match the tracker wording, with new descriptions.</li>
+        <li>Entitlement services now follow the date filter (camp date). Year and Month added.</li>
+        <li>Left as separate counts on purpose: these come from group headcount forms with no names, so there is nothing per person to add up.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="fixes">
+  <h2>Wrong numbers found and fixed</h2>
+  <table>
+    <thead><tr><th>What</th><th>Before</th><th>After</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Adults screened (NCD, Executive)</td><td class="n">4,136</td><td class="n">4,126</td><td>Deleted registrations left out</td></tr>
+      <tr><td>Diagnosed with diabetes or hypertension</td><td>counted twice for "both"</td><td class="n">701</td><td>Each person once</td></tr>
+      <tr><td>Lactating mothers receiving PNC</td><td class="n">7</td><td class="n">2</td><td>Only visits actually done</td></tr>
+      <tr><td>MCH awareness sessions</td><td class="n">377</td><td class="n">742</td><td>Missing topic words added</td></tr>
+      <tr><td>Full immunisation (Executive)</td><td class="n">12.4%</td><td class="n">24.7%</td><td>Same per-child rule as the MCH page</td></tr>
+      <tr><td>Referral funnel "Treatment completed"</td><td class="n">126</td><td class="n">9</td><td>Same rule as "Referrals closed"</td></tr>
+      <tr><td>Households list by month</td><td>always opened November</td><td>opens the clicked month</td><td>Hidden saved filter removed</td></tr>
+      <tr><td>% tiles with no records</td><td class="n">0%</td><td>blank</td><td>0% wrongly suggested a result</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="checks">
+  <h2>How it was checked</h2>
+  <ul>
+    <li>One person built and a second checked independently. The checker re-ran every changed number against the Avni database with hand-written queries.</li>
+    <li>Every story was tested in three states (no filters, a settlement + gender filter, and a single month) and all totals added up exactly in each.</li>
+    <li>For every box, the number of rows in its list equals the number on the tile.</li>
+    <li>Every card runs without errors; almost all load in under 3 seconds.</li>
+    <li>The dashboards were opened in a browser to check the layout, cut-off titles and the sums on screen.</li>
+  </ul>
+</section>
+
+<section id="pending">
+  <h2>Still pending</h2>
+  <ul>
+    <li><span class="tag wait">Waiting on form change</span> Suraksha Wellness Centre rows 4 and 6–9 (OPD consultation date, and referral for further investigation or specialist care). The questions they need are not in the Referral Follow-up form yet; they can be built once it is updated.</li>
+    <li><span class="tag wait">To confirm</span> "Linked to treatment" now means diagnosed and enrolled in NCD care; it no longer needs a referral. To be confirmed with CCDT.</li>
+    <li><span class="tag wait">Minor</span> Individual IDs show thousands separators in some lists.</li>
+  </ul>
+</section>
+
+<footer>
+  Samanvay Foundation · Avni reporting · Prepared 22 December 2026. Dashboards are on the Avni Metabase server and need a CCDT login.
+</footer>
+
+</div>
+</body>
+</html>
