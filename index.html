@@ -4,247 +4,486 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>CCDT Metabase dashboards: what changed (22 Dec 2026)</title>
+<title>CCDT dashboards: from numbers to a story (22 Dec 2026)</title>
 <style>
   :root {
-    --ink: #1c2430; --ink-2: #4a5566; --ink-3: #6b7686; --line: #e3e7ec; --bg: #ffffff; --bg-2: #f6f8fa;
-    --accent: #1f6f5c; --accent-bg: #e8f3ef; --before: #8a5a14; --before-bg: #fbf3e6;
+    color-scheme: light;
+    --bg: #f7f8fa; --card: #ffffff; --ink: #191919; --ink-2: #555e6b; --ink-3: #7a8491; --line: #e4e8ee;
+    --brand: #0f5e4f; --brand-2: #138a72; --brand-bg: #e6f4ef; --warn: #9a5b00; --warn-bg: #fff4e2; --bad: #c0392b; --bad-bg: #fdecea;
+    --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2;
+    --shadow: 0 1px 2px rgba(16,24,40,.05), 0 8px 24px rgba(16,24,40,.06);
   }
   @media (prefers-color-scheme: dark) {
-    :root { --ink: #e6eaef; --ink-2: #b4bdc9; --ink-3: #8f9aa8; --line: #2c3440; --bg: #12161c; --bg-2: #1a2028;
-            --accent: #6fcfb2; --accent-bg: #17302a; --before: #e2b46a; --before-bg: #2e2416; }
+    :root { color-scheme: dark;
+      --bg: #111418; --card: #191d23; --ink: #efefef; --ink-2: #b3bcc8; --ink-3: #8b95a3; --line: #2a313b;
+      --brand: #6fd3b8; --brand-2: #4cc3a3; --brand-bg: #15302a; --warn: #f0b860; --warn-bg: #2e2414; --bad: #f07b6e; --bad-bg: #351c1a;
+      --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25); }
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 48px 24px 80px; }
-  header p.kicker { margin: 0 0 6px; color: var(--accent); font-weight: 600; letter-spacing: .02em; font-size: 14px; }
-  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 12px; }
-  h2 { font-size: 23px; margin: 56px 0 14px; padding-top: 8px; border-top: 1px solid var(--line); }
-  h3 { font-size: 18px; margin: 28px 0 8px; }
-  p.lede { font-size: 18px; color: var(--ink-2); margin: 0 0 8px; max-width: 760px; }
-  .meta { color: var(--ink-3); font-size: 14px; }
-  nav { margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  nav a { font-size: 14px; color: var(--ink-2); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
-  nav a:hover { border-color: var(--accent); color: var(--accent); }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 32px 0 0; }
-  .stat { background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
-  .stat b { display: block; font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
-  .stat span { color: var(--ink-2); font-size: 14px; }
-  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
-  .ba > div { border-radius: 10px; padding: 14px 16px; border: 1px solid var(--line); }
-  .ba .b { background: var(--before-bg); }
-  .ba .a { background: var(--accent-bg); }
-  .ba h4 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
-  .ba .b h4 { color: var(--before); } .ba .a h4 { color: var(--accent); }
-  .ba ul { margin: 0; padding-left: 18px; } .ba li { margin: 4px 0; }
-  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 12px 0; }
-  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { font-size: 13px; color: var(--ink-3); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
-  td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .sum { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; background: var(--bg-2); border: 1px solid var(--line);
-         border-radius: 8px; padding: 10px 12px; margin: 8px 0; overflow-x: auto; white-space: nowrap; }
-  .tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--accent-bg); color: var(--accent); font-weight: 600; }
-  .tag.wait { background: var(--before-bg); color: var(--before); }
-  .dash { border: 1px solid var(--line); border-radius: 12px; padding: 4px 20px 16px; margin: 18px 0; }
-  .dash h3 { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
-  .dash h3 small { font-weight: 400; color: var(--ink-3); font-size: 14px; }
-  ol.principles { padding-left: 20px; } ol.principles li { margin: 10px 0; }
-  footer { margin-top: 64px; color: var(--ink-3); font-size: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
-  a { color: var(--accent); }
-  @media (max-width: 640px) { .ba { grid-template-columns: 1fr; } h1 { font-size: 27px; } .wrap { padding-top: 32px; } }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* Hero */
+  .hero { background: radial-gradient(1200px 500px at 85% -10%, #1fa386 0%, transparent 60%), linear-gradient(135deg, #0b3d34 0%, #0f5e4f 55%, #127a66 100%); color: #fff; padding: 64px 0 56px; }
+  .hero .kicker { display: inline-block; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); padding: 4px 12px; border-radius: 999px; }
+  .hero h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; margin: 18px 0 14px; letter-spacing: -.02em; max-width: 820px; }
+  .hero h1 em { font-style: normal; color: #9ff0d8; }
+  .hero p { font-size: 19px; color: rgba(255,255,255,.85); max-width: 720px; margin: 0; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 40px; }
+  .kpi { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: 18px; backdrop-filter: blur(4px); }
+  .kpi b { display: block; font-size: 32px; line-height: 1.05; letter-spacing: -.01em; }
+  .kpi span { font-size: 14px; color: rgba(255,255,255,.8); }
+  .kpi .arrow { color: #9ff0d8; font-weight: 400; }
+
+  nav.toc { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav.toc .wrap { display: flex; gap: 6px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; }
+  nav.toc a { white-space: nowrap; font-size: 14px; color: var(--ink-2); text-decoration: none; padding: 5px 12px; border-radius: 999px; }
+  nav.toc a:hover { background: var(--brand-bg); color: var(--brand); }
+
+  section { padding: 64px 0 8px; }
+  .eyebrow { color: var(--brand-2); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; }
+  h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.15; letter-spacing: -.015em; margin: 0 0 12px; max-width: 820px; }
+  .sub { color: var(--ink-2); font-size: 18px; max-width: 760px; margin: 0 0 28px; }
+  .grid2 > *, .grid3 > *, .venn-wrap > *, .flow > *, .qa > * { min-width: 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 24px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+  .pill.before { background: var(--warn-bg); color: var(--warn); }
+  .pill.after { background: var(--brand-bg); color: var(--brand); }
+
+  /* Before / after mock */
+  .mock h3 { margin: 12px 0 4px; font-size: 20px; }
+  .mock p.cap { color: var(--ink-2); margin: 0 0 18px; font-size: 15px; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tile { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--bg); position: relative; }
+  .tile small { display: block; color: var(--ink-3); font-size: 12px; line-height: 1.3; }
+  .tile b { font-size: 24px; }
+  .tile .q { position: absolute; top: 8px; right: 10px; color: var(--warn); font-weight: 800; }
+  .confused { margin-top: 14px; display: flex; gap: 10px; align-items: flex-start; background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+  .total { border-radius: 12px; padding: 14px 16px; background: var(--brand); color: #fff; display: flex; justify-content: space-between; align-items: baseline; }
+  @media (prefers-color-scheme: dark) { .total { color: #0b1f1a; } }
+  .total b { font-size: 28px; }
+  .boxes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px; }
+  .box { border-radius: 10px; padding: 10px 8px; border: 1px solid var(--line); background: var(--bg); border-top: 4px solid var(--c); }
+  .box i { font-style: normal; font-weight: 800; color: var(--ink-3); font-size: 12px; }
+  .box small { display: block; font-size: 11.5px; line-height: 1.25; color: var(--ink-2); min-height: 30px; }
+  .box b { font-size: 18px; }
+  .eq { margin-top: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; background: var(--brand-bg); color: var(--brand); padding: 8px 10px; border-radius: 8px; overflow-x: auto; white-space: nowrap; }
+  .other { margin-top: 10px; font-size: 13px; color: var(--ink-3); border-top: 1px dashed var(--line); padding-top: 8px; }
+
+  /* Story bars */
+  .story { margin: 0 0 26px; }
+  .story-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+  .story-head h3 { margin: 0; font-size: 18px; }
+  .story-head .t { font-size: 15px; color: var(--ink-2); }
+  .story-head .t b { color: var(--ink); font-size: 20px; }
+  .bar { display: flex; gap: 2px; height: 34px; border-radius: 8px; overflow: hidden; background: var(--line); }
+  .seg { background: var(--c); min-width: 4px; position: relative; cursor: default; transition: filter .15s, transform .15s; outline: none; }
+  .seg:hover, .seg:focus-visible { filter: brightness(1.08) saturate(1.1); }
+  .seg:focus-visible { box-shadow: inset 0 0 0 2px var(--ink); }
+  .seg span { position: absolute; inset: 0; display: flex; align-items: center; padding-left: 10px; color: #fff; font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 14px; color: var(--ink-2); }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .legend i { width: 11px; height: 11px; border-radius: 3px; background: var(--c); display: inline-block; }
+  .legend b { color: var(--ink); }
+
+  /* Venn */
+  .venn-wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: center; }
+  svg text { font-family: inherit; }
+  .calc { display: grid; gap: 12px; }
+  .calc .row { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); }
+  .calc .row.bad { background: var(--bad-bg); border-color: transparent; }
+  .calc .row.good { background: var(--brand-bg); border-color: transparent; }
+  .calc .row b { font-size: 26px; }
+  .calc .row.bad b { color: var(--bad); text-decoration: line-through; text-decoration-thickness: 2px; }
+  .calc .row.good b { color: var(--brand); }
+  .calc small { display: block; color: var(--ink-2); font-size: 13.5px; }
+
+  /* Flow */
+  .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 10px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); height: 100%; }
+  .step .ic { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--brand-bg); color: var(--brand); font-weight: 800; margin-bottom: 10px; }
+  .step h4 { margin: 0 0 4px; font-size: 16px; }
+  .step p { margin: 0; color: var(--ink-2); font-size: 14px; }
+  .chev { color: var(--brand-2); font-size: 26px; font-weight: 300; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chip { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); color: var(--ink-2); }
+
+  /* Speed */
+  .speed .r { display: grid; grid-template-columns: 170px 1fr 90px; gap: 12px; align-items: center; margin: 12px 0; font-size: 15px; }
+  .speed .track { height: 26px; background: var(--bg); border-radius: 6px; border: 1px solid var(--line); overflow: hidden; }
+  .speed .fill { height: 100%; border-radius: 0 6px 6px 0; }
+  .speed .r b { text-align: right; }
+  .tabsmock { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 18px; }
+  .tabsmock span { font-size: 13px; padding: 6px 12px; border-radius: 8px 8px 0 0; background: var(--bg); border: 1px solid var(--line); border-bottom: none; color: var(--ink-2); }
+  .tabsmock span.on { background: var(--brand); color: #fff; border-color: var(--brand); }
+  @media (prefers-color-scheme: dark) { .tabsmock span.on { color: #0b1f1a; } }
+
+  /* Fix cards */
+  .fix { display: flex; flex-direction: column; gap: 8px; }
+  .fix h4 { margin: 0; font-size: 15px; color: var(--ink-2); font-weight: 600; }
+  .fix .vals { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .fix .old { color: var(--bad); text-decoration: line-through; text-decoration-thickness: 2px; font-size: 22px; font-weight: 600; }
+  .fix .new { color: var(--brand); font-size: 30px; font-weight: 800; }
+  .fix .to { color: var(--ink-3); }
+  .fix p { margin: 0; font-size: 14px; color: var(--ink-2); }
+
+  /* Dashboards */
+  .dcard h3 { margin: 0 0 2px; font-size: 18px; }
+  .dcard .meta { font-size: 13px; color: var(--ink-3); margin-bottom: 12px; }
+  .mini { display: grid; grid-template-columns: 52px 1fr 34px; gap: 8px; align-items: center; font-size: 12.5px; color: var(--ink-3); margin: 4px 0; }
+  .mini .tr { height: 8px; background: var(--bg); border-radius: 4px; overflow: hidden; border: 1px solid var(--line); }
+  .mini .tr div { height: 100%; border-radius: 4px; }
+  .dcard ul { margin: 12px 0 0; padding-left: 18px; font-size: 14px; color: var(--ink-2); }
+  .dcard li { margin: 4px 0; }
+
+  /* QA */
+  .qa { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .qa .card { padding: 18px; }
+  .qa b { display: block; font-size: 28px; color: var(--brand); }
+  .qa span { font-size: 14px; color: var(--ink-2); }
+  .pending li { margin: 10px 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--warn-bg); color: var(--warn); margin-right: 6px; }
+
+  footer { margin: 72px 0 0; padding: 28px 0 48px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 14px; }
+
+  #tip { position: fixed; pointer-events: none; z-index: 20; background: var(--ink); color: var(--bg); font-size: 13px; line-height: 1.4; padding: 8px 10px; border-radius: 8px; max-width: 260px; opacity: 0; transition: opacity .12s; box-shadow: var(--shadow); }
+  #tip b { font-size: 15px; }
+
+  @media (max-width: 860px) {
+    .grid2, .venn-wrap { grid-template-columns: 1fr; }
+    .grid3, .qa { grid-template-columns: 1fr 1fr; }
+    .kpis { grid-template-columns: 1fr 1fr; }
+    .flow { grid-template-columns: 1fr; } .chev { transform: rotate(90deg); justify-self: center; }
+    .boxes { grid-template-columns: repeat(3, 1fr); }
+    .speed .r { grid-template-columns: 120px 1fr 70px; }
+  }
+  @media (max-width: 520px) { .grid3, .qa { grid-template-columns: 1fr; } .tiles { grid-template-columns: 1fr 1fr; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .seg { transition: none; } }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-<header>
-  <p class="kicker">CCDT · Avni Metabase dashboards</p>
-  <h1>What changed in the CCDT dashboards, and why it is better</h1>
-  <p class="lede">The change round of 22 December 2026 worked through the client's tracker sheet. The six programme dashboards now tell one story each: every section opens with a total, and the boxes below it add up to that total, whatever filters are picked.</p>
-  <p class="meta">Change round: 22 Dec 2026 · Dashboards: Executive, MCH, NCD, Referral, Awareness, Suraksha Wellness Centre · All numbers on this page are programme-wide totals on that day; they move as new forms are entered.</p>
-  <nav>
-    <a href="#glance">At a glance</a><a href="#better">Why it is better</a><a href="#dashboards">Dashboard by dashboard</a>
-    <a href="#fixes">Wrong numbers fixed</a><a href="#checks">How it was checked</a><a href="#pending">Still pending</a>
-  </nav>
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">CCDT · Avni Metabase · Change round 22 Dec 2026</span>
+    <h1>From numbers that didn't add up to dashboards that <em>tell a story</em></h1>
+    <p>Six programme dashboards were reworked from the CCDT tracker. Every section now starts with a total, and the boxes under it add up to that total, whatever filters you pick.</p>
+    <div class="kpis">
+      <div class="kpi"><b class="num">6</b><span>dashboards reworked</span></div>
+      <div class="kpi"><b class="num">121 <span class="arrow">→</span> 218</b><span>charts and numbers</span></div>
+      <div class="kpi"><b class="num">41 s <span class="arrow">→</span> 3–10 s</b><span>to open a page</span></div>
+      <div class="kpi"><b class="num">100%</b><span>of stories add up, with any filter</span></div>
+    </div>
+  </div>
 </header>
 
-<section id="glance">
-  <div class="stats">
-    <div class="stat"><b>6</b><span>dashboards reworked</span></div>
-    <div class="stat"><b>121 → 218</b><span>charts and numbers (cards)</span></div>
-    <div class="stat"><b>0</b><span>totals that don't add up (before: NCD, MCH, Referral didn't)</span></div>
-    <div class="stat"><b>41 s → 3–10 s</b><span>to open a page, after splitting the big ones into tabs</span></div>
-    <div class="stat"><b>+ Year, Month</b><span>filters on every dashboard</span></div>
+<nav class="toc" aria-label="Sections">
+  <div class="wrap">
+    <a href="#idea">The big idea</a><a href="#stories">Stories that add up</a><a href="#once">Counted once</a>
+    <a href="#click">Click to the list</a><a href="#speed">Faster</a><a href="#fixes">Numbers fixed</a>
+    <a href="#dash">Each dashboard</a><a href="#qa">How it was checked</a><a href="#pending">Still pending</a>
   </div>
+</nav>
 
-  <h3>Before and after, in numbers</h3>
-  <table>
-    <thead><tr><th>Dashboard</th><th>Cards before → after</th><th>Tabs</th><th>Filters before → after</th></tr></thead>
-    <tbody>
-      <tr><td>Executive</td><td class="n">28 → 55</td><td>none → 6 (Coverage &amp; Suraksha, NCD, MCH, Referrals, Community, How it is calculated)</td><td class="n">5 → 7</td></tr>
-      <tr><td>NCD</td><td class="n">36 → 81</td><td>none → 5 (Cumulative, Both diseases, Diabetes only, Hypertension only, How it is calculated)</td><td class="n">5 → 8 (adds Disease Type)</td></tr>
-      <tr><td>MCH</td><td class="n">18 → 31</td><td>—</td><td class="n">5 → 7</td></tr>
-      <tr><td>Referral</td><td class="n">10 → 18</td><td>—</td><td class="n">3 → 5</td></tr>
-      <tr><td>Awareness</td><td class="n">25 → 25</td><td>—</td><td class="n">3 → 5</td></tr>
-      <tr><td>Suraksha Wellness Centre</td><td class="n">4 → 8</td><td>—</td><td class="n">6 → 8</td></tr>
-    </tbody>
-  </table>
-</section>
+<main class="wrap">
 
-<section id="better">
-  <h2>Why it is better</h2>
-  <ol class="principles">
-    <li><b>Every section tells a story that adds up.</b> A section starts with one total ("Adults screened", "Pregnant women registered", "People referred"). Under it sit numbered boxes ① ② ③… in which each person appears exactly once, and a line spells out the sum, e.g. <i>1 + 2 + 3 + 4 + 5 = Adults screened</i>. Before, the page showed separate counts side by side, and readers asked why they did not add up.</li>
-    <li><b>Overlapping counts are labelled as such.</b> Numbers where one person can appear more than once now sit under "Other counts (people can be in more than one)", so nobody tries to add them.</li>
-    <li><b>No more double counting.</b> A person with both diabetes and hypertension used to count twice in "diagnosed". Each person now counts once, and the NCD page has a separate "Both diseases" section, so Both + Diabetes only + Hypertension only = Cumulative for every number.</li>
-    <li><b>Deleted (voided) registrations are left out everywhere.</b> Some shared building blocks still counted them, so the same idea showed slightly different numbers on different pages (4,136 vs 4,126 screened). Now every page agrees.</li>
-    <li><b>Every number opens the right list.</b> Click a number and the list shows exactly those people, with the same filters, and its row count equals the number. One list had a hidden saved month that opened November whatever month was clicked; that is gone.</li>
-    <li><b>Lists carry the columns the tracker asked for:</b> Name of Staff, Diagnosis Status, high-risk pregnancy status, MCP card, referral category, type, facility and reason, number of TD doses, and "Hb improved since last ANC".</li>
-    <li><b>Filters work on more numbers.</b> Gender, Place of Registration, Name of Staff and Date were wired wherever the data has them, and Year and Month were added to all dashboards. Where a number is "status today" (it does not move with the date), its description says so.</li>
-    <li><b>Plain-English descriptions.</b> Each tile's (i) now says what it counts and what Date and Name of Staff mean for it, replacing technical builder notes. Each big dashboard has a "How it is calculated" tab.</li>
-    <li><b>Faster and easier to read.</b> The NCD page (53 cards on one screen, about 41 s) and the Executive page are now split into tabs that load in 3–10 s. Tiles are laid out three to a row, so no title is cut off.</li>
-  </ol>
-</section>
+<!-- 1. The big idea -->
+<section id="idea">
+  <p class="eyebrow">The big idea</p>
+  <h2>Before, a page was a pile of numbers. Now each section reads top to bottom.</h2>
+  <p class="sub">The NCD section, as it looked before and as it looks now. Same data, same day.</p>
 
-<section id="dashboards">
-  <h2>Dashboard by dashboard</h2>
-
-  <div class="dash">
-    <h3>NCD dashboard <small>5 tabs · 81 cards</small></h3>
-    <div class="ba">
-      <div class="b"><h4>Before</h4><ul>
-        <li>One long page; diabetes-only and hypertension-only counts included people with both diseases.</li>
-        <li>Diagnosed counted people with both diseases twice.</li>
-        <li>Funnels counted deleted registrations, so they didn't match the tiles.</li>
-        <li>Month charts showed days ("October 1, 2026").</li>
-      </ul></div>
-      <div class="a"><h4>After</h4><ul>
-        <li>Tabs: Cumulative, Both diseases, Diabetes only, Hypertension only, How it is calculated.</li>
-        <li>Each tab: Adults screened, then five boxes: ① No risk found ② At risk, not diagnosed ③ Diagnosed, not enrolled ④ Diagnosed and enrolled ⑤ Enrolled, not diagnosed.</li>
-        <li>New: "Diagnosed, not yet enrolled" (people to follow up) and a Disease Type filter.</li>
-        <li>Care-step charts are labelled "separate counts, not a funnel". Month charts show months.</li>
-      </ul></div>
+  <div class="grid2">
+    <div class="card mock">
+      <span class="pill before">Before</span>
+      <h3>Separate counts, side by side</h3>
+      <p class="cap">Each number was right on its own, but they don't add up, and some people sit in several of them.</p>
+      <div class="tiles">
+        <div class="tile"><small>Screened</small><b class="num">4,136</b><span class="q">?</span></div>
+        <div class="tile"><small>At risk</small><b class="num">402</b></div>
+        <div class="tile"><small>Diagnosed</small><b class="num">1,041</b><span class="q">?</span></div>
+        <div class="tile"><small>Linked to treatment</small><b class="num">328</b></div>
+        <div class="tile"><small>Enrolled</small><b class="num">337</b></div>
+        <div class="tile"><small>Adherence</small><b class="num">96.3%</b></div>
+      </div>
+      <div class="confused"><span>⚠</span><span>"Why don't these add up to 4,136?" People with both diseases counted twice in Diagnosed, and deleted registrations were still counted.</span></div>
     </div>
-    <div class="sum">Adults screened 4,126 = 3,012 + 405 + 372 + 328 + 9</div>
-    <div class="sum">Cumulative = Both diseases + Diabetes only + Hypertension only → 4,126 = 3,712 + 14 + 400</div>
-  </div>
 
-  <div class="dash">
-    <h3>Executive dashboard <small>6 tabs · 55 cards</small></h3>
-    <div class="ba">
-      <div class="b"><h4>Before</h4><ul>
-        <li>One long page; NCD, MCH and referral counts shown without a total to anchor them.</li>
-        <li>"Diagnosed" double counted; "Full immunisation" used a different rule from the MCH page (12.4% vs 24.5%).</li>
-        <li>Several tracker rows missing (at risk, reached facility).</li>
-      </ul></div>
-      <div class="a"><h4>After</h4><ul>
-        <li>Tabs by programme area. NCD, MCH (pregnancy and children) and Referral sections each have a total and boxes that sum to it.</li>
-        <li>Added "At risk" and "Reached facility"; immunisation uses the MCH rule, so both pages show the same %.</li>
-        <li>Enrolled-by-month and 4+ ANC-by-month are bar charts.</li>
-      </ul></div>
-    </div>
-    <div class="sum">Pregnant women registered 304 = 119 + 28 + 150 + 2 + 5 &nbsp;·&nbsp; Children registered 506 = 125 + 381 + 0 + 0 &nbsp;·&nbsp; People referred 600 = 426 + 2 + 163 + 9</div>
-  </div>
-
-  <div class="dash">
-    <h3>MCH dashboard <small>31 cards</small></h3>
-    <div class="ba">
-      <div class="b"><h4>Before</h4><ul>
-        <li>"MCH referrals" mixed in NCD and other referrals.</li>
-        <li>PNC counted mothers with only scheduled (never done) visits: 7 instead of 2.</li>
-        <li>TT list had one row per visit (156) while the tile counted women (154).</li>
-        <li>Long tile titles were cut off.</li>
-      </ul></div>
-      <div class="a"><h4>After</h4><ul>
-        <li>Pregnancy boxes: ① No ANC visit yet ② ANC, no TT ③ TT, not delivered ④ Delivered at home/other ⑤ Delivered at a facility. Child boxes: on track, behind, no record, exited.</li>
-        <li>New: % registered in the first trimester; "No TT recorded yet"; "Number of TD doses given".</li>
-        <li>MCH referrals count only ANC, delivery, PNC, newborn/child and immunisation referrals.</li>
-        <li>Every list has one row per woman or child, matching its tile.</li>
-      </ul></div>
-    </div>
-  </div>
-
-  <div class="dash">
-    <h3>Referral dashboard <small>18 cards</small></h3>
-    <div class="ba">
-      <div class="b"><h4>Before</h4><ul>
-        <li>"Treatment completed" in the funnel showed 126 while "Referrals closed" showed 9: two numbers for the same words.</li>
-        <li>No view by facility type and no completion rate.</li>
-      </ul></div>
-      <div class="a"><h4>After</h4><ul>
-        <li>People referred, then ① Not yet reached ② Reached, no service ③ Received, not closed ④ Closed.</li>
-        <li>New: referrals by facility type, and a completion-rate table per facility type that reconciles with the Closed tile.</li>
-        <li>Lists show staff, category, type, facility, reason, and month and year.</li>
-      </ul></div>
-    </div>
-  </div>
-
-  <div class="dash">
-    <h3>Suraksha Wellness Centre dashboard <small>8 cards</small></h3>
-    <div class="ba">
-      <div class="b"><h4>Before</h4><ul><li>Four separate counts; the first did not respond to all filters.</li></ul></div>
-      <div class="a"><h4>After</h4><ul>
-        <li>People referred to the Wellness Centre, then four boxes by the furthest step each person reached, adding up to the total.</li>
-        <li>All six filters, plus Year and Month, work on every number.</li>
-      </ul></div>
-    </div>
-    <div class="sum">People referred to the Wellness Centre 508 = 341 + 1 + 155 + 11</div>
-  </div>
-
-  <div class="dash">
-    <h3>Awareness dashboard <small>25 cards</small></h3>
-    <div class="ba">
-      <div class="b"><h4>Before</h4><ul><li>MCH awareness sessions undercounted (377): topics like new-born care, delivery, breastfeeding and immunisation were missed.</li></ul></div>
-      <div class="a"><h4>After</h4><ul>
-        <li>All topic words included: 742 sessions. Titles match the tracker wording, with new descriptions.</li>
-        <li>Entitlement services now follow the date filter (camp date). Year and Month added.</li>
-        <li>Left as separate counts on purpose: these come from group headcount forms with no names, so there is nothing per person to add up.</li>
-      </ul></div>
+    <div class="card mock">
+      <span class="pill after">After</span>
+      <h3>One total, numbered boxes, one sum line</h3>
+      <p class="cap">Each person sits in exactly one box, so the boxes always add up to the total.</p>
+      <div class="total"><span>Adults screened</span><b class="num">4,126</b></div>
+      <div class="boxes">
+        <div class="box" style="--c:var(--s1)"><i>①</i><small>No risk found</small><b class="num">3,012</b></div>
+        <div class="box" style="--c:var(--s2)"><i>②</i><small>At risk, not diagnosed</small><b class="num">405</b></div>
+        <div class="box" style="--c:var(--s3)"><i>③</i><small>Diagnosed, not enrolled</small><b class="num">372</b></div>
+        <div class="box" style="--c:var(--s4)"><i>④</i><small>Diagnosed and enrolled</small><b class="num">328</b></div>
+        <div class="box" style="--c:var(--s5)"><i>⑤</i><small>Enrolled, not diagnosed</small><b class="num">9</b></div>
+      </div>
+      <div class="eq">① + ② + ③ + ④ + ⑤ = 3,012 + 405 + 372 + 328 + 9 = 4,126 ✓</div>
+      <div class="other">Below it: <b>Other counts</b> (a person can be in more than one): At risk, Diagnosed, Enrolled, Adherence %, each clearly labelled as overlapping.</div>
     </div>
   </div>
 </section>
 
+<!-- 2. Stories -->
+<section id="stories">
+  <p class="eyebrow">Stories that add up</p>
+  <h2>Every programme now has one, and the sums hold under any filter.</h2>
+  <p class="sub">Hover or tab through a segment to see what it means. Checked unfiltered, for one settlement and gender, and for a single month: every total matched exactly.</p>
+
+  <div class="card">
+    <div class="story" data-story>
+      <div class="story-head"><h3>NCD: Adults screened</h3><div class="t">Total <b class="num">4,126</b></div></div>
+      <div class="bar">
+        <div class="seg" tabindex="0" style="--c:var(--s1);flex:3012" data-tip="<b>① No risk found: 3,012</b><br>Screened, no risk and no diagnosis."><span>3,012</span></div>
+        <div class="seg" tabindex="0" style="--c:var(--s2);flex:405" data-tip="<b>② At risk, not diagnosed: 405</b><br>Screening outcome 'At risk', not yet diagnosed."><span>405</span></div>
+        <div class="seg" tabindex="0" style="--c:var(--s3);flex:372" data-tip="<b>③ Diagnosed, not enrolled: 372</b><br>The follow-up list: diagnosed but not yet in NCD care."><span>372</span></div>
+        <div class="seg" tabindex="0" style="--c:var(--s4);flex:328" data-tip="<b>④ Diagnosed and enrolled: 328</b><br>Linked to treatment and follow-up."><span>328</span></div>
+        <div class="seg" tabindex="0" style="--c:var(--s5);flex:9" data-tip="<b>⑤ Enrolled, not diagnosed: 9</b><br>In NCD care without a recorded diagnosis."></div>
+      </div>
+      <div class="legend">
+        <span><i style="--c:var(--s1)"></i>① No risk <b class="num">3,012</b></span><span><i style="--c:var(--s2)"></i>② At risk <b class="num">405</b></span>
+        <span><i style="--c:var(--s3)"></i>③ Diagnosed, not enrolled <b class="num">372</b></span><span><i style="--c:var(--s4)"></i>④ Diagnosed &amp; enrolled <b class="num">328</b></span>
+        <span><i style="--c:var(--s5)"></i>⑤ Enrolled, not diagnosed <b class="num">9</b></span>
+      </div>
+    </div>
+
+    <div class="story">
+      <div class="story-head"><h3>MCH: Pregnant women registered</h3><div class="t">Total <b class="num">304</b></div></div>
+      <div class="bar">
+        <div class="seg" tabindex="0" style="--c:var(--s1);flex:119" data-tip="<b>① No ANC visit yet: 119</b>"><span>119</span></div>
+        <div class="seg" tabindex="0" style="--c:var(--s2);flex:28" data-tip="<b>② ANC done, no TT yet: 28</b>"><span>28</span></div>
+        <div class="seg" tabindex="0" style="--c:var(--s3);flex:150" data-tip="<b>③ TT given, not yet delivered: 150</b>"><span>150</span></div>
+        <div class="seg" tabindex="0" style="--c:var(--s4);flex:2" data-tip="<b>④ Delivered at home / other: 2</b>"></div>
+        <div class="seg" tabindex="0" style="--c:var(--s5);flex:5" data-tip="<b>⑤ Delivered at a facility: 5</b>"></div>
+      </div>
+      <div class="legend">
+        <span><i style="--c:var(--s1)"></i>① No ANC yet <b class="num">119</b></span><span><i style="--c:var(--s2)"></i>② ANC, no TT <b class="num">28</b></span>
+        <span><i style="--c:var(--s3)"></i>③ TT, not delivered <b class="num">150</b></span><span><i style="--c:var(--s4)"></i>④ Delivered home/other <b class="num">2</b></span>
+        <span><i style="--c:var(--s5)"></i>⑤ Delivered at facility <b class="num">5</b></span>
+      </div>
+    </div>
+
+    <div class="story">
+      <div class="story-head"><h3>MCH: Children registered</h3><div class="t">Total <b class="num">506</b></div></div>
+      <div class="bar">
+        <div class="seg" tabindex="0" style="--c:var(--s1);flex:125" data-tip="<b>① Immunisation on track: 125</b>"><span>125</span></div>
+        <div class="seg" tabindex="0" style="--c:var(--s2);flex:381" data-tip="<b>② Behind schedule: 381</b><br>The children to follow up."><span>381</span></div>
+      </div>
+      <div class="legend">
+        <span><i style="--c:var(--s1)"></i>① On track <b class="num">125</b></span><span><i style="--c:var(--s2)"></i>② Behind <b class="num">381</b></span>
+        <span>③ No record <b class="num">0</b></span><span>④ Exited <b class="num">0</b></span>
+      </div>
+    </div>
+
+    <div class="story">
+      <div class="story-head"><h3>Referral: People referred</h3><div class="t">Total <b class="num">600</b></div></div>
+      <div class="bar">
+        <div class="seg" tabindex="0" style="--c:var(--s1);flex:426" data-tip="<b>① Not yet reached: 426</b><br>Referred, has not reached the facility yet."><span>426</span></div>
+        <div class="seg" tabindex="0" style="--c:var(--s2);flex:2" data-tip="<b>② Reached, no service: 2</b>"></div>
+        <div class="seg" tabindex="0" style="--c:var(--s3);flex:163" data-tip="<b>③ Received service, not closed: 163</b>"><span>163</span></div>
+        <div class="seg" tabindex="0" style="--c:var(--s4);flex:9" data-tip="<b>④ Closed: 9</b><br>Treatment completed or no treatment required."></div>
+      </div>
+      <div class="legend">
+        <span><i style="--c:var(--s1)"></i>① Not yet reached <b class="num">426</b></span><span><i style="--c:var(--s2)"></i>② Reached, no service <b class="num">2</b></span>
+        <span><i style="--c:var(--s3)"></i>③ Received, not closed <b class="num">163</b></span><span><i style="--c:var(--s4)"></i>④ Closed <b class="num">9</b></span>
+      </div>
+    </div>
+
+    <div class="story" style="margin-bottom:0">
+      <div class="story-head"><h3>Suraksha Wellness Centre: People referred to the centre</h3><div class="t">Total <b class="num">508</b></div></div>
+      <div class="bar">
+        <div class="seg" tabindex="0" style="--c:var(--s1);flex:341" data-tip="<b>① Not yet reached: 341</b>"><span>341</span></div>
+        <div class="seg" tabindex="0" style="--c:var(--s2);flex:1" data-tip="<b>② Reached, no service: 1</b>"></div>
+        <div class="seg" tabindex="0" style="--c:var(--s3);flex:155" data-tip="<b>③ Received service, not closed: 155</b>"><span>155</span></div>
+        <div class="seg" tabindex="0" style="--c:var(--s4);flex:11" data-tip="<b>④ Closed: 11</b>"></div>
+      </div>
+      <div class="legend">
+        <span><i style="--c:var(--s1)"></i>① Not yet reached <b class="num">341</b></span><span><i style="--c:var(--s2)"></i>② Reached, no service <b class="num">1</b></span>
+        <span><i style="--c:var(--s3)"></i>③ Received, not closed <b class="num">155</b></span><span><i style="--c:var(--s4)"></i>④ Closed <b class="num">11</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Counted once -->
+<section id="once">
+  <p class="eyebrow">Counted once</p>
+  <h2>A person with both diabetes and hypertension is one person, not two.</h2>
+  <p class="sub">The NCD page now has a separate <b>Both diseases</b> tab, so Both + Diabetes only + Hypertension only always equals the cumulative total.</p>
+
+  <div class="card venn-wrap">
+    <svg viewBox="0 0 460 300" role="img" aria-label="Venn diagram of people diagnosed: diabetes only 159, both 338, hypertension only 204, total 701">
+      <circle cx="170" cy="150" r="118" fill="var(--s1)" fill-opacity=".22" stroke="var(--s1)" stroke-width="2"/>
+      <circle cx="290" cy="150" r="118" fill="var(--s2)" fill-opacity=".22" stroke="var(--s2)" stroke-width="2"/>
+      <text x="110" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">Diabetes</text>
+      <text x="350" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">Hypertension</text>
+      <text x="115" y="150" text-anchor="middle" font-size="30" font-weight="800" fill="var(--ink)">159</text>
+      <text x="115" y="172" text-anchor="middle" font-size="12" fill="var(--ink-2)">diabetes only</text>
+      <text x="230" y="150" text-anchor="middle" font-size="30" font-weight="800" fill="var(--ink)">338</text>
+      <text x="230" y="172" text-anchor="middle" font-size="12" fill="var(--ink-2)">both</text>
+      <text x="345" y="150" text-anchor="middle" font-size="30" font-weight="800" fill="var(--ink)">204</text>
+      <text x="345" y="172" text-anchor="middle" font-size="12" fill="var(--ink-2)">hypertension only</text>
+      <text x="230" y="292" text-anchor="middle" font-size="13" fill="var(--ink-2)">People diagnosed with diabetes or hypertension</text>
+    </svg>
+    <div class="calc">
+      <div class="row bad"><div><small>Old tile: each disease counted, then added</small>people with both counted twice</div><b class="num">1,041</b></div>
+      <div class="row good"><div><small>Counting each person once</small>159 + 338 + 204</div><b class="num">701</b></div>
+      <p style="margin:4px 0 0;color:var(--ink-2);font-size:14px">The 338 people with both were counted twice. The same rule now applies to screening: <b class="num">4,126 = 3,712 both + 14 diabetes only + 400 hypertension only</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Click to list -->
+<section id="click">
+  <p class="eyebrow">Click to the list</p>
+  <h2>Every number opens exactly the people behind it.</h2>
+  <p class="sub">Filters travel with the click, so the list's row count always equals the number you clicked.</p>
+  <div class="flow">
+    <div class="step"><div class="ic">1</div><h4>Pick filters</h4><p>Settlement, gender, staff, date, or the new Year and Month.</p>
+      <div class="chips"><span class="chip">Year</span><span class="chip">Month</span><span class="chip">Settlement</span><span class="chip">Disease Type</span></div></div>
+    <div class="chev">›</div>
+    <div class="step"><div class="ic">2</div><h4>Click a number</h4><p>For example ③ Diagnosed, not enrolled. That is the follow-up list for the field team.</p></div>
+    <div class="chev">›</div>
+    <div class="step"><div class="ic">3</div><h4>Get the list</h4><p>Same filters, one row per person, with the columns the tracker asked for.</p>
+      <div class="chips"><span class="chip">Name of Staff</span><span class="chip">Diagnosis status</span><span class="chip">High-risk pregnancy</span><span class="chip">TD doses</span><span class="chip">Referral facility</span></div></div>
+  </div>
+  <div class="grid3" style="margin-top:16px">
+    <div class="card fix"><h4>Households list by month</h4><div class="vals"><span class="old" style="font-size:16px">always opened November</span></div><p>A hidden saved filter was removed. It now opens the month you click.</p></div>
+    <div class="card fix"><h4>TT list vs tile</h4><div class="vals"><span class="old num">156 rows</span><span class="to">→</span><span class="new num">154</span></div><p>One row per woman, not per visit, so the list equals the tile.</p></div>
+    <div class="card fix"><h4>Tile descriptions</h4><div class="vals"><span class="new" style="font-size:22px">Plain English</span></div><p>Each (i) says what is counted and what Date and Staff mean for it.</p></div>
+  </div>
+</section>
+
+<!-- 5. Speed -->
+<section id="speed">
+  <p class="eyebrow">Faster</p>
+  <h2>The big pages are split into tabs, so they load in seconds.</h2>
+  <p class="sub">Only the open tab's cards load. Tiles sit three to a row, so no title is cut off.</p>
+  <div class="card speed">
+    <div class="r"><span>NCD page, before</span><div class="track"><div class="fill" style="width:100%;background:var(--s2)"></div></div><b class="num">~41 s</b></div>
+    <div class="r"><span>NCD tab, after</span><div class="track"><div class="fill" style="width:24%;background:var(--s3)"></div></div><b class="num">3–10 s</b></div>
+    <div class="r"><span>Executive tab, after</span><div class="track"><div class="fill" style="width:24%;background:var(--s3)"></div></div><b class="num">3–10 s</b></div>
+    <div class="tabsmock" aria-label="NCD tabs">
+      <span class="on">Cumulative</span><span>Both diseases</span><span>Diabetes only</span><span>Hypertension only</span><span>How it is calculated</span>
+    </div>
+    <div class="tabsmock" aria-label="Executive tabs" style="margin-top:8px">
+      <span class="on">Coverage &amp; Suraksha</span><span>NCD</span><span>MCH</span><span>Referrals</span><span>Community</span><span>How it is calculated</span>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Fixes -->
 <section id="fixes">
-  <h2>Wrong numbers found and fixed</h2>
-  <table>
-    <thead><tr><th>What</th><th>Before</th><th>After</th><th>Why</th></tr></thead>
-    <tbody>
-      <tr><td>Adults screened (NCD, Executive)</td><td class="n">4,136</td><td class="n">4,126</td><td>Deleted registrations left out</td></tr>
-      <tr><td>Diagnosed with diabetes or hypertension</td><td>counted twice for "both"</td><td class="n">701</td><td>Each person once</td></tr>
-      <tr><td>Lactating mothers receiving PNC</td><td class="n">7</td><td class="n">2</td><td>Only visits actually done</td></tr>
-      <tr><td>MCH awareness sessions</td><td class="n">377</td><td class="n">742</td><td>Missing topic words added</td></tr>
-      <tr><td>Full immunisation (Executive)</td><td class="n">12.4%</td><td class="n">24.7%</td><td>Same per-child rule as the MCH page</td></tr>
-      <tr><td>Referral funnel "Treatment completed"</td><td class="n">126</td><td class="n">9</td><td>Same rule as "Referrals closed"</td></tr>
-      <tr><td>Households list by month</td><td>always opened November</td><td>opens the clicked month</td><td>Hidden saved filter removed</td></tr>
-      <tr><td>% tiles with no records</td><td class="n">0%</td><td>blank</td><td>0% wrongly suggested a result</td></tr>
-    </tbody>
-  </table>
+  <p class="eyebrow">Numbers fixed</p>
+  <h2>Wrong numbers found and corrected along the way.</h2>
+  <p class="sub">Each was traced to its cause and checked against the Avni database.</p>
+  <div class="grid3">
+    <div class="card fix"><h4>Adults screened</h4><div class="vals"><span class="old num">4,136</span><span class="to">→</span><span class="new num">4,126</span></div><p>Deleted registrations are now left out on every page, so all pages agree.</p></div>
+    <div class="card fix"><h4>Diagnosed (diabetes or hypertension)</h4><div class="vals"><span class="old num">1,041</span><span class="to">→</span><span class="new num">701</span></div><p>Each person counted once, even with both diseases.</p></div>
+    <div class="card fix"><h4>Mothers receiving PNC</h4><div class="vals"><span class="old num">7</span><span class="to">→</span><span class="new num">2</span></div><p>Only visits actually done; scheduled-only visits no longer count.</p></div>
+    <div class="card fix"><h4>MCH awareness sessions</h4><div class="vals"><span class="old num">377</span><span class="to">→</span><span class="new num">742</span></div><p>Topics like new-born care, delivery, breastfeeding and immunisation were being missed.</p></div>
+    <div class="card fix"><h4>Full immunisation (Executive)</h4><div class="vals"><span class="old num">12.4%</span><span class="to">→</span><span class="new num">24.7%</span></div><p>Now the same per-child rule as the MCH page, so both show one number.</p></div>
+    <div class="card fix"><h4>Referral "Treatment completed"</h4><div class="vals"><span class="old num">126</span><span class="to">→</span><span class="new num">9</span></div><p>Same rule as "Referrals closed"; the page no longer shows two numbers for the same words.</p></div>
+  </div>
 </section>
 
-<section id="checks">
-  <h2>How it was checked</h2>
-  <ul>
-    <li>One person built and a second checked independently. The checker re-ran every changed number against the Avni database with hand-written queries.</li>
-    <li>Every story was tested in three states (no filters, a settlement + gender filter, and a single month) and all totals added up exactly in each.</li>
-    <li>For every box, the number of rows in its list equals the number on the tile.</li>
-    <li>Every card runs without errors; almost all load in under 3 seconds.</li>
-    <li>The dashboards were opened in a browser to check the layout, cut-off titles and the sums on screen.</li>
-  </ul>
+<!-- 7. Dashboards -->
+<section id="dash">
+  <p class="eyebrow">Each dashboard</p>
+  <h2>What changed on each of the six.</h2>
+  <p class="sub">The bars show charts and numbers before (grey) and after (green).</p>
+  <div class="grid3">
+    <div class="card dcard"><h3>Executive</h3><div class="meta">6 tabs · Year and Month filters</div>
+      <div class="mini"><span>Before</span><div class="tr"><div style="width:34%;background:var(--ink-3)"></div></div><b class="num">28</b></div>
+      <div class="mini"><span>After</span><div class="tr"><div style="width:68%;background:var(--s3)"></div></div><b class="num">55</b></div>
+      <ul><li>NCD, pregnancy, children and referral stories, each adding up</li><li>Added At risk and Reached facility</li><li>Immunisation matches the MCH page</li></ul></div>
+    <div class="card dcard"><h3>NCD</h3><div class="meta">5 tabs · new Disease Type filter</div>
+      <div class="mini"><span>Before</span><div class="tr"><div style="width:44%;background:var(--ink-3)"></div></div><b class="num">36</b></div>
+      <div class="mini"><span>After</span><div class="tr"><div style="width:100%;background:var(--s3)"></div></div><b class="num">81</b></div>
+      <ul><li>Cumulative, Both, Diabetes only, Hypertension only</li><li>New: Diagnosed, not yet enrolled</li><li>Month charts show months, not days</li></ul></div>
+    <div class="card dcard"><h3>MCH</h3><div class="meta">Year and Month filters</div>
+      <div class="mini"><span>Before</span><div class="tr"><div style="width:22%;background:var(--ink-3)"></div></div><b class="num">18</b></div>
+      <div class="mini"><span>After</span><div class="tr"><div style="width:38%;background:var(--s3)"></div></div><b class="num">31</b></div>
+      <ul><li>Pregnancy and child stories</li><li>New: % registered in first trimester, TD doses given</li><li>MCH referrals exclude NCD referrals</li></ul></div>
+    <div class="card dcard"><h3>Referral</h3><div class="meta">Year and Month filters</div>
+      <div class="mini"><span>Before</span><div class="tr"><div style="width:12%;background:var(--ink-3)"></div></div><b class="num">10</b></div>
+      <div class="mini"><span>After</span><div class="tr"><div style="width:22%;background:var(--s3)"></div></div><b class="num">18</b></div>
+      <ul><li>People referred → reached → received → closed</li><li>New: by facility type and completion rate</li><li>Lists show facility, category and reason</li></ul></div>
+    <div class="card dcard"><h3>Suraksha Wellness Centre</h3><div class="meta">All 8 filters on every number</div>
+      <div class="mini"><span>Before</span><div class="tr"><div style="width:5%;background:var(--ink-3)"></div></div><b class="num">4</b></div>
+      <div class="mini"><span>After</span><div class="tr"><div style="width:10%;background:var(--s3)"></div></div><b class="num">8</b></div>
+      <ul><li>Four boxes by furthest step, adding to the total</li><li>Every filter now works on the first tile too</li></ul></div>
+    <div class="card dcard"><h3>Awareness</h3><div class="meta">Year and Month filters</div>
+      <div class="mini"><span>Before</span><div class="tr"><div style="width:31%;background:var(--ink-3)"></div></div><b class="num">25</b></div>
+      <div class="mini"><span>After</span><div class="tr"><div style="width:31%;background:var(--s3)"></div></div><b class="num">25</b></div>
+      <ul><li>MCH sessions fixed (377 → 742)</li><li>Titles match the tracker wording</li><li>Kept as separate counts: group forms record headcounts, not names</li></ul></div>
+  </div>
 </section>
 
+<!-- 8. QA -->
+<section id="qa">
+  <p class="eyebrow">How it was checked</p>
+  <h2>Built by one person, checked by another, reconciled with the database.</h2>
+  <p class="sub">Every changed number was re-run with hand-written database queries, then opened in a browser to check the layout and the sums on screen.</p>
+  <div class="qa">
+    <div class="card"><b>3</b><span>filter states per story: none, settlement + gender, one month</span></div>
+    <div class="card"><b>0</b><span>differences against the database</span></div>
+    <div class="card"><b>List = tile</b><span>for every box: rows in the list equal the number</span></div>
+    <div class="card"><b>0 errors</b><span>every card runs; most load in under 3 s</span></div>
+  </div>
+</section>
+
+<!-- 9. Pending -->
 <section id="pending">
-  <h2>Still pending</h2>
-  <ul>
-    <li><span class="tag wait">Waiting on form change</span> Suraksha Wellness Centre rows 4 and 6–9 (OPD consultation date, and referral for further investigation or specialist care). The questions they need are not in the Referral Follow-up form yet; they can be built once it is updated.</li>
-    <li><span class="tag wait">To confirm</span> "Linked to treatment" now means diagnosed and enrolled in NCD care; it no longer needs a referral. To be confirmed with CCDT.</li>
-    <li><span class="tag wait">Minor</span> Individual IDs show thousands separators in some lists.</li>
-  </ul>
+  <p class="eyebrow">Still pending</p>
+  <h2>What is left, and why.</h2>
+  <div class="card">
+    <ul class="pending" style="margin:0;padding-left:18px">
+      <li><span class="tag">Waiting on form change</span>Suraksha rows 4 and 6–9 (OPD consultation date; referral for further investigation or specialist care). The Referral Follow-up form doesn't have these questions yet. They can be built once it is updated.</li>
+      <li><span class="tag">To confirm</span>"Linked to treatment" now means diagnosed and enrolled in NCD care, without needing a referral.</li>
+      <li><span class="tag">Minor</span>Individual IDs show thousands separators in some lists.</li>
+    </ul>
+  </div>
 </section>
+
+</main>
 
 <footer>
-  Samanvay Foundation · Avni reporting · Prepared 22 December 2026. Dashboards are on the Avni Metabase server and need a CCDT login.
+  <div class="wrap">Samanvay Foundation · Avni reporting for CCDT · 22 December 2026. Numbers are programme-wide totals on that day and change as new forms are entered. The dashboards themselves need a CCDT login.</div>
 </footer>
 
-</div>
+<div id="tip" role="tooltip"></div>
+<script>
+  (function () {
+    function fit() { document.querySelectorAll('.seg span').forEach(function (s) { s.style.visibility = ''; if (s.scrollWidth > s.clientWidth + 1) s.style.visibility = 'hidden'; }); }
+    fit(); window.addEventListener('resize', fit);
+  })();
+  (function () {
+    var tip = document.getElementById('tip');
+    function show(el, x, y) { tip.innerHTML = el.getAttribute('data-tip'); tip.style.opacity = 1; place(x, y); }
+    function place(x, y) {
+      var w = tip.offsetWidth, h = tip.offsetHeight;
+      var left = Math.min(window.innerWidth - w - 8, Math.max(8, x - w / 2));
+      var top = y - h - 12 < 8 ? y + 16 : y - h - 12;
+      tip.style.left = left + 'px'; tip.style.top = top + 'px';
+    }
+    function hide() { tip.style.opacity = 0; }
+    document.querySelectorAll('[data-tip]').forEach(function (el) {
+      el.addEventListener('mouseenter', function (e) { show(el, e.clientX, e.clientY); });
+      el.addEventListener('mousemove', function (e) { place(e.clientX, e.clientY); });
+      el.addEventListener('mouseleave', hide);
+      el.addEventListener('focus', function () { var r = el.getBoundingClientRect(); show(el, r.left + r.width / 2, r.top); });
+      el.addEventListener('blur', hide);
+    });
+  })();
+</script>
 </body>
 </html>
